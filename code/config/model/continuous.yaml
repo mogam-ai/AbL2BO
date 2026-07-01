@@ -1,0 +1,55 @@
+model_type: Ab-L3BO
+token_dir: "mogam-ai/Ab-RoBERTa" # HuggingFace Model
+para_updated: "update" 
+
+uncertainty_mode: "mcdropout"  # Options: "laplace" or "mcdropout"
+
+data_processor:
+  max_length:
+  batch_size: 128
+
+regressor:
+  model_type: ${aci}
+  mmodel_dir: "mogam-ai/Ab-RoBERTa" # HuggingFace Model
+  n_hidden_units: 100
+  n_layer: 2
+  head_dropout: 0.2 
+
+lora:
+  r: 16 
+  lora_alpha: 8 
+  target_modules: ["query","value","key"]
+  lora_dropout: 0.15 
+  bias: "none" 
+  init_lora_weights: "gaussian" 
+  modules_to_save: ["head"]
+
+
+acq: 
+  func: "ts_llm"
+  num_rand: 0
+  n_cand: 1000
+
+laplace:
+  noise_var: 0.001 
+  hess_factorization: "kron"
+  subset_of_weights: "all"
+  marglik_mode: "posthoc"
+  prior_prec_structure: "layerwise"
+  batch_size: 20 
+  n_epochs:  500
+  head_n_epochs: 200
+  wd: 0.01 
+  lr: 1e-3  
+  lr_lora: 3e-4
+  grad_clip: 0 
+
+mc_dropout:
+  batch_size: 24
+  n_epochs: 500
+  head_n_epochs: 200
+  n_mc_samples: 30
+  wd: 0.01
+  lr: 1e-3
+  lr_lora: 3e-4
+  grad_clip: 0.0
