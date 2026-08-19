@@ -23,7 +23,7 @@ title={Large Language Model Surrogates for Bayesian Optimization of Antibody Seq
 ```
 
 #
-<img src="image/Fig1.png" width="100%" />
+<img src="image/Figure1.png" width="100%" />
 
 ---
 
@@ -52,5 +52,9 @@ conda activate AbL2BO
 - Configure your setup using the config file. A default configuration is available at `config/config.yaml`
 - Run AbL2BO: 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python run_AbL2BO.py
+CUDA_VISIBLE_DEVICES=0 python AbL2BO.py
 ```
+
+## Contributors
+**Eunna Huh, Seungjin Choi, Hyunjin Shin** \
+<img src="image/logo.png" width="35%"/>
