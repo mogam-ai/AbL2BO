@@ -1,5 +1,5 @@
 based_model: "AbL3BO" # AbL3BO | Discrete_BO | RS |
-seq_len_opt: 11mer # 11mer vari
+seq_len_opt: vari # 11mer vari
 species: Human # Human Murine
 maximization: False
 init_mode: "custom"
@@ -16,5 +16,5 @@ init_seq: "../data/Sequence_init.csv"
 table_dir: '../data/Sequence_pool.csv'
 table_pad: "../data/Sequence_pool_padding.npy"
 defaults:
-  - _self_`
-  - model: continuous # continuous | discrete 
+  - _self_
+  - model: continuous

@@ -2,7 +2,7 @@ model_type: Ab-L3BO
 token_dir: "mogam-ai/Ab-RoBERTa" # HuggingFace Model
 para_updated: "update" 
 
-uncertainty_mode: "mcdropout"  # Options: "laplace" or "mcdropout"
+uncertainty_mode: "laplace"  # Options: "laplace" or "mcdropout"
 
 data_processor:
   max_length:
@@ -10,7 +10,7 @@ data_processor:
 
 regressor:
   model_type: ${aci}
-  mmodel_dir: "mogam-ai/Ab-RoBERTa" # HuggingFace Model
+  model_dir: "mogam-ai/Ab-RoBERTa" # HuggingFace Model
   n_hidden_units: 100
   n_layer: 2
   head_dropout: 0.2 
